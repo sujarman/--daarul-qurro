@@ -1,69 +1,317 @@
+
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navItems = [
+    { name: "Beranda", href: "#" },
+    { name: "Profil", href: "#profil" },
+    { name: "Pendidikan", href: "#program" },
+    { name: "Kegiatan", href: "#kegiatan" },
+    { name: "Kontak", href: "#kontak" },
+    { name: "Lokasi", href: "#lokasi" },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="min-h-screen bg-white text-gray-800">
+
+      {/* NAVBAR */}
+      <header className="sticky top-0 z-50 border-b border-green-100 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+
+          <a href="#" className="flex items-center gap-3">
+            <Image
+              src="/logo-daarul-qurro.jpg"
+              alt="Logo Daarul Qurro'"
+              width={55}
+              height={55}
+              className="rounded-full object-contain"
+            />
+            <div>
+              <h1 className="text-lg font-bold text-green-900">
+                DAARUL QURRO'
+              </h1>
+              <p className="text-xs tracking-widest text-green-700">
+                SEMBALUN
+              </p>
+            </div>
+          </a>
+
+          {/* MENU DESKTOP */}
+          <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
+            {navItems.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-green-800 transition hover:text-yellow-600"
+              >
+                {item.name}
+              </a>
+            ))}
+          </nav>
+
+          {/* TOMBOL DESKTOP */}
+          <a
+            href="#kontak"
+            className="hidden rounded-full bg-green-800 px-5 py-2 text-sm font-semibold text-white transition hover:bg-green-900 md:block"
+          >
+            Hubungi Kami
+          </a>
+
+          {/* TOMBOL MENU HP */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={menuOpen}
+            className="rounded-lg border border-green-200 px-3 py-2 text-2xl text-green-900 md:hidden"
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
+        </div>
+
+        {/* MENU MOBILE */}
+        {menuOpen && (
+          <nav className="border-t border-green-100 bg-white px-5 py-4 shadow-lg md:hidden">
+            <div className="flex flex-col gap-1">
+              {navItems.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-lg px-4 py-3 font-medium text-green-900 transition hover:bg-green-50"
+                >
+                  {item.name}
+                </a>
+              ))}
+
+              <a
+                href="#kontak"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 rounded-full bg-green-800 px-5 py-3 text-center font-semibold text-white"
+              >
+                Hubungi Kami
+              </a>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      {/* HERO */}
+      <section className="relative flex min-h-[650px] items-center overflow-hidden bg-green-950">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/foto-utama.jpg"
+          alt="Lingkungan Yayasan Daarul Qurro' Sembalun"
+          fill
           priority
+          className="object-cover"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+        <div className="absolute inset-0 bg-black/30" />
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 md:py-32">
+          <div className="text-center md:text-left">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[4px] text-yellow-400">
+              Yayasan Pendidikan Islam
+            </p>
+
+            <h2 className="text-4xl font-extrabold leading-tight text-white md:text-6xl">
+              Membangun Generasi
+              <span className="block text-yellow-400">
+                Qur'ani
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-green-100 md:mx-0 md:text-lg">
+              Mewujudkan generasi yang berilmu, berakhlak mulia,
+              dan mencintai Al-Qur'an.
+            </p>
+
+            <div className="mt-9 flex flex-wrap justify-center gap-4 md:justify-start">
+              <a
+                href="#profil"
+                className="rounded-full bg-yellow-500 px-7 py-3 font-bold text-green-950 transition hover:bg-yellow-400"
+              >
+                Mengenal Yayasan
+              </a>
+              <a
+                href="#kontak"
+                className="rounded-full border border-white/50 px-7 py-3 font-semibold text-white transition hover:bg-white hover:text-green-900"
+              >
+                Hubungi Kami
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PROFIL */}
+      <section id="profil" className="scroll-mt-24 px-6 py-20">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="font-bold uppercase tracking-widest text-green-700">
+            Selamat Datang
+          </p>
+          <h2 className="mt-3 text-3xl font-bold text-green-950 md:text-4xl">
+            Mengenal Daarul Qurro'
+          </h2>
+          <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-yellow-500" />
+
+          <p className="mt-8 text-lg leading-9 text-gray-600">
+            Yayasan Pendidikan Tahfidz Al-Qur'an Daarul Qurro'
+            Sembalun hadir sebagai wadah pendidikan dan pembinaan
+            generasi Qur'ani. Melalui pendidikan dan nilai-nilai
+            Al-Qur'an, kami berharap dapat ikut membangun generasi
+            yang berilmu dan berakhlak mulia.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* PENDIDIKAN */}
+      <section id="program" className="scroll-mt-24 bg-green-50 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center">
+            <p className="font-bold uppercase tracking-widest text-green-700">
+              Pendidikan
+            </p>
+            <h2 className="mt-3 text-3xl font-bold text-green-950">
+              Pendidikan dan Pembinaan
+            </h2>
+            <p className="mt-4 text-gray-600">
+              Menyiapkan generasi yang mencintai ilmu dan Al-Qur'an.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-7 md:grid-cols-2">
+            <div className="rounded-2xl border border-green-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <div className="text-4xl">📖</div>
+              <h3 className="mt-5 text-xl font-bold text-green-900">
+                Pendidikan Tahfidz Al-Qur'an
+              </h3>
+              <p className="mt-3 leading-7 text-gray-600">
+                Wadah pembinaan generasi agar semakin dekat,
+                mencintai, dan mempelajari Al-Qur'an.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-green-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <div className="text-4xl">🎓</div>
+              <h3 className="mt-5 text-xl font-bold text-green-900">
+                Pendidikan Formal
+              </h3>
+              <p className="mt-3 leading-7 text-gray-600">
+                Informasi lembaga pendidikan formal di bawah
+                naungan yayasan akan ditampilkan di sini.
+              </p>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* KEGIATAN */}
+      <section id="kegiatan" className="scroll-mt-24 px-6 py-20">
+        <div className="mx-auto max-w-5xl text-center">
+          <p className="font-bold uppercase tracking-widest text-green-700">
+            Dokumentasi
+          </p>
+          <h2 className="mt-3 text-3xl font-bold text-green-950">
+            Kegiatan Yayasan
+          </h2>
+          <p className="mt-5 leading-8 text-gray-600">
+            Berbagai informasi kegiatan, berita, dan dokumentasi
+            pendidikan Daarul Qurro' Sembalun akan hadir di sini.
+          </p>
+          <div className="mt-10 rounded-2xl border-2 border-dashed border-green-200 bg-green-50 px-6 py-16">
+            <div className="text-5xl">📷</div>
+            <p className="mt-4 font-semibold text-green-900">
+              Galeri kegiatan segera hadir
+            </p>
+            <p className="mt-2 text-sm text-gray-500">
+              Dokumentasi kegiatan yayasan akan ditambahkan kemudian.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* KONTAK */}
+      <section id="kontak" className="scroll-mt-24 bg-green-950 px-6 py-16 text-center text-white">
+        <p className="font-bold uppercase tracking-widest text-yellow-400">
+          Informasi
+        </p>
+        <h2 className="mt-3 text-3xl font-bold">
+          Daarul Qurro' Sembalun
+        </h2>
+        <p className="mx-auto mt-5 max-w-xl leading-8 text-green-100">
+          Yayasan Pendidikan Tahfidz Al-Qur'an
+          <br />
+          Sembalun, Lombok Timur, Nusa Tenggara Barat.
+        </p>
+        <p className="mt-6 text-sm text-green-200">
+          Informasi kontak resmi akan ditambahkan kemudian.
+        </p>
+      </section>
+
+      {/* LOKASI */}
+      <section id="lokasi" className="scroll-mt-24 bg-green-50 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center">
+            <p className="font-bold uppercase tracking-widest text-green-700">
+              Temukan Kami
+            </p>
+            <h2 className="mt-3 text-3xl font-bold text-green-950">
+              Lokasi Yayasan
+            </h2>
+            <p className="mt-4 text-gray-600">
+              Yayasan Pendidikan Tahfidz Al-Qur'an Daarul Qurro' Sembalun
+            </p>
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-2xl border border-green-200 bg-white shadow-lg">
+            <iframe
+              src="https://maps.google.com/maps?q=-8.3666094,116.5391567&z=18&output=embed"
+              width="100%"
+              height="400"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Lokasi Yayasan Daarul Qurro' Sembalun"
+              className="w-full"
+            />
+
+            <div className="flex flex-col items-center justify-between gap-4 p-6 sm:flex-row">
+              <div>
+                <h3 className="font-bold text-green-950">
+                  Daarul Qurro' Sembalun
+                </h3>
+                <p className="mt-1 text-sm text-gray-600">
+                  Sembalun, Lombok Timur, Nusa Tenggara Barat
+                </p>
+              </div>
+
+              <a
+                href="https://www.google.com/maps/place/Yayasan+Pendidikan+Tahfidz+Al-Qur'an+Daarul+Qurro'/@-8.3665459,116.5382078,19.25z/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-green-800 px-6 py-3 text-center font-semibold text-white transition hover:bg-green-900"
+              >
+                Buka Petunjuk Arah
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-green-950 px-6 pb-8 text-center text-sm text-green-200">
+        <div className="mx-auto max-w-7xl border-t border-green-800 pt-6">
+          © 2026 Daarul Qurro' Sembalun.
+          Seluruh Hak Cipta Dilindungi.
+        </div>
+      </footer>
+
+    </main>
   );
 }
