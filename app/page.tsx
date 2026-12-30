@@ -149,24 +149,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PROFIL */}
-      <section id="profil" className="scroll-mt-24 px-6 py-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="font-bold uppercase tracking-widest text-green-700">
-            Selamat Datang
-          </p>
-          <h2 className="mt-3 text-3xl font-bold text-green-950 md:text-4xl">
-            Mengenal Daarul Qurro'
-          </h2>
-          <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-yellow-500" />
+            {/* PROFIL */}
+      <section id="profil" className="scroll-mt-24 bg-white px-6 py-20">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center">
+            <p className="font-bold uppercase tracking-widest text-green-700">
+              Tentang Kami
+            </p>
 
-          <p className="mt-8 text-lg leading-9 text-gray-600">
-            Yayasan Pendidikan Tahfidz Al-Qur'an Daarul Qurro'
-            Sembalun hadir sebagai wadah pendidikan dan pembinaan
-            generasi Qur'ani. Melalui pendidikan dan nilai-nilai
-            Al-Qur'an, kami berharap dapat ikut membangun generasi
-            yang berilmu dan berakhlak mulia.
-          </p>
+            <h2 className="mt-3 text-3xl font-bold text-green-950 md:text-4xl">
+              Mengenal Daarul Qurro'
+            </h2>
+
+            <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-yellow-500" />
+          </div>
+
+          <div className="mt-10 rounded-3xl border border-green-100 bg-green-50 p-8 shadow-sm md:p-12">
+            <p className="text-center text-lg leading-9 text-gray-700">
+              Yayasan Pendidikan Tahfidz Al-Qur'an Daarul Qurro'
+              Sembalun merupakan wadah pendidikan dan pembinaan
+              generasi Qur'ani melalui pendidikan Al-Qur'an dan
+              pendidikan formal.
+            </p>
+
+            <p className="mt-6 text-center text-lg leading-9 text-gray-700">
+              Melalui lembaga pendidikan TPQ dan SMP Daarul Qurro',
+              yayasan berupaya menanamkan kecintaan terhadap
+              Al-Qur'an, membangun semangat menuntut ilmu, serta
+              membentuk pribadi yang berakhlak mulia.
+            </p>
+
+            <p className="mt-6 text-center text-lg leading-9 text-gray-700">
+              Kami berharap Daarul Qurro' dapat menjadi bagian
+              dari ikhtiar bersama dalam melahirkan generasi
+              yang mencintai Al-Qur'an, berilmu, dan memberikan
+              manfaat bagi agama, masyarakat, dan bangsa.
+            </p>
+          </div>
         </div>
       </section>
 
