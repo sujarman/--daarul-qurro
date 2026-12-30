@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://daarul-qurro.vercel.app/sitemap.xml",
+    sitemap: "https://daarul-qurro-sembalun.vercel.app/sitemap.xml",
   };
 }

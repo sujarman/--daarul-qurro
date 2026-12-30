@@ -2,7 +2,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://daarul-qurro.vercel.app";
+  const baseUrl = "https://daarul-qurro-sembalun.vercel.app";
 
   return [
     {
