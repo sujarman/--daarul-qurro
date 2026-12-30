@@ -170,6 +170,7 @@ export default function Home() {
         </div>
       </section>
 
+      
       {/* PENDIDIKAN */}
       <section id="program" className="scroll-mt-24 bg-green-50 px-6 py-20">
         <div className="mx-auto max-w-7xl">
@@ -178,33 +179,41 @@ export default function Home() {
               Pendidikan
             </p>
             <h2 className="mt-3 text-3xl font-bold text-green-950">
-              Pendidikan dan Pembinaan
+              Lembaga Pendidikan
             </h2>
             <p className="mt-4 text-gray-600">
-              Menyiapkan generasi yang mencintai ilmu dan Al-Qur'an.
+              Lembaga pendidikan di bawah naungan Yayasan Daarul Qurro' Sembalun.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-7 md:grid-cols-2">
+          <div className="mt-12 grid gap-7 md:grid-cols-3">
             <div className="rounded-2xl border border-green-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
               <div className="text-4xl">📖</div>
               <h3 className="mt-5 text-xl font-bold text-green-900">
-                Pendidikan Tahfidz Al-Qur'an
+                TPQ Daarul Qurro'
               </h3>
               <p className="mt-3 leading-7 text-gray-600">
-                Wadah pembinaan generasi agar semakin dekat,
-                mencintai, dan mempelajari Al-Qur'an.
+                Lembaga pendidikan Al-Qur'an untuk pembelajaran dan pembinaan generasi Qur'ani.
               </p>
             </div>
 
             <div className="rounded-2xl border border-green-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
               <div className="text-4xl">🎓</div>
               <h3 className="mt-5 text-xl font-bold text-green-900">
-                Pendidikan Formal
+                SMP Daarul Qurro'
               </h3>
               <p className="mt-3 leading-7 text-gray-600">
-                Informasi lembaga pendidikan formal di bawah
-                naungan yayasan akan ditampilkan di sini.
+                Pendidikan tingkat Sekolah Menengah Pertama di lingkungan Yayasan Daarul Qurro' Sembalun.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-green-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <div className="text-4xl">🌿</div>
+              <h3 className="mt-5 text-xl font-bold text-green-900">
+                Pembinaan Tahfidz
+              </h3>
+              <p className="mt-3 leading-7 text-gray-600">
+                Pembinaan untuk menumbuhkan kecintaan terhadap Al-Qur'an dan semangat menghafalnya.
               </p>
             </div>
           </div>
