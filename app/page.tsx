@@ -249,9 +249,20 @@ export default function Home() {
           <br />
           Sembalun, Lombok Timur, Nusa Tenggara Barat.
         </p>
-        <p className="mt-6 text-sm text-green-200">
-          Informasi kontak resmi akan ditambahkan kemudian.
-        </p>
+        
+<p className="mt-6 text-sm text-green-200">
+  Hubungi pengurus Yayasan Daarul Qurro' Sembalun melalui WhatsApp.
+</p>
+
+<a
+  href="https://wa.me/6287701165383"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-green-500 px-6 py-3 font-semibold text-white transition hover:bg-green-600"
+>
+  Hubungi WhatsApp
+</a>
+
       </section>
 
       {/* LOKASI */}
