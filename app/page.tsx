@@ -365,55 +365,57 @@ export default function Home() {
 
       </section>
 
-      {/* LOKASI */}
-      <section id="lokasi" className="scroll-mt-24 bg-green-50 px-6 py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center">
-            <p className="font-bold uppercase tracking-widest text-green-700">
-              Temukan Kami
-            </p>
-            <h2 className="mt-3 text-3xl font-bold text-green-950">
-              Lokasi Yayasan
-            </h2>
-            <p className="mt-4 text-gray-600">
-              Yayasan Pendidikan Tahfidz Al-Qur'an Daarul Qurro' Sembalun
-            </p>
-          </div>
+      
+{/* LOKASI */}
+<section id="lokasi" className="scroll-mt-24 bg-green-50 px-6 py-20">
+  <div className="mx-auto max-w-7xl">
+    <div className="text-center">
+      <p className="font-bold uppercase tracking-widest text-green-700">
+        Temukan Kami
+      </p>
+      <h2 className="mt-3 text-3xl font-bold text-green-950">
+        Lokasi Yayasan
+      </h2>
+      <p className="mt-4 text-gray-600">
+        Yayasan Pendidikan Tahfidz Al-Qur'an Daarul Qurro' Sembalun
+      </p>
+    </div>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-green-200 bg-white shadow-lg">
-            <iframe
-              src="https://maps.google.com/maps?q=-8.3666094,116.5391567&z=18&output=embed"
-              width="100%"
-              height="400"
-              style={{ border: 0 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Lokasi Yayasan Daarul Qurro' Sembalun"
-              className="w-full"
-            />
+    <div className="mt-10 overflow-hidden rounded-2xl border border-green-200 bg-white shadow-lg">
+      <iframe
+        src="https://maps.google.com/maps?q=-8.3666094,116.5391567&z=18&output=embed"
+        width="100%"
+        height="400"
+        style={{ border: 0 }}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        title="Lokasi Yayasan Daarul Qurro' Sembalun"
+        className="w-full"
+      />
 
-            <div className="flex flex-col items-center justify-between gap-4 p-6 sm:flex-row">
-              <div>
-                <h3 className="font-bold text-green-950">
-                  Daarul Qurro' Sembalun
-                </h3>
-                <p className="mt-1 text-sm text-gray-600">
-                  Sembalun, Lombok Timur, Nusa Tenggara Barat
-                </p>
-              </div>
-
-              <a
-                href="https://www.google.com/maps/place/Yayasan+Pendidikan+Tahfidz+Al-Qur'an+Daarul+Qurro'/@-8.3665459,116.5382078,19.25z/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-green-800 px-6 py-3 text-center font-semibold text-white transition hover:bg-green-900"
-              >
-                Buka Petunjuk Arah
-              </a>
-            </div>
-          </div>
+      <div className="flex flex-col items-center justify-between gap-4 p-6 sm:flex-row">
+        <div>
+          <h3 className="font-bold text-green-950">
+            Daarul Qurro' Sembalun
+          </h3>
+          <p className="mt-1 text-sm text-gray-600">
+            Sembalun, Lombok Timur, Nusa Tenggara Barat
+          </p>
         </div>
-      </section>
+
+        <a
+          href="https://www.google.com/maps/place/Yayasan+Pendidikan+Tahfidz+Al-Qur'an+Daarul+Qurro'/@-8.3718528,116.5372108,15.5z/data=!4m6!3m5!1s0x2dcc2f142e374eab:0x6faed50176c5ba0!8m2!3d-8.3666094!4d116.5391567!16s%2Fg%2F11s4t66fq3?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-full bg-green-800 px-6 py-3 text-center font-semibold text-white transition hover:bg-green-900"
+        >
+          Buka Petunjuk Arah
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 
       {/* FOOTER */}
       <footer className="bg-green-950 px-6 pb-8 text-center text-sm text-green-200">
