@@ -417,13 +417,82 @@ export default function Home() {
 </section>
 
 
-      {/* FOOTER */}
-      <footer className="bg-green-950 px-6 pb-8 text-center text-sm text-green-200">
-        <div className="mx-auto max-w-7xl border-t border-green-800 pt-6">
-          © 2026 Daarul Qurro' Sembalun.
-          Seluruh Hak Cipta Dilindungi.
+      
+{/* FOOTER */}
+<footer className="bg-green-950 px-6 py-12 text-green-100">
+  <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
+
+    {/* IDENTITAS YAYASAN */}
+    <div>
+      <div className="flex items-center gap-3">
+        <Image
+          src="/logo-daarul-qurro.jpg"
+          alt="Logo Daarul Qurro'"
+          width={60}
+          height={60}
+          className="rounded-full border-2 border-yellow-400 object-cover"
+        />
+        <div>
+          <h3 className="text-xl font-bold text-white">
+            DAARUL QURRO'
+          </h3>
+          <p className="text-sm tracking-widest text-yellow-400">
+            SEMBALUN
+          </p>
         </div>
-      </footer>
+      </div>
+
+      <p className="mt-5 text-sm leading-7">
+        Yayasan Pendidikan Tahfidz Al-Qur'an Daarul Qurro' Sembalun.
+      </p>
+
+      <p className="mt-3 text-sm italic leading-6 text-yellow-300">
+        Membangun Generasi Qur'ani, Berilmu dan Berakhlak Mulia.
+      </p>
+    </div>
+
+    {/* NAVIGASI */}
+    <div>
+      <h3 className="mb-5 font-bold text-white">
+        Navigasi Website
+      </h3>
+      <ul className="space-y-3 text-sm">
+        <li><a href="#" className="hover:text-yellow-400">Beranda</a></li>
+        <li><a href="#profil" className="hover:text-yellow-400">Profil Yayasan</a></li>
+        <li><a href="#visi-misi" className="hover:text-yellow-400">Visi & Misi</a></li>
+        <li><a href="#program" className="hover:text-yellow-400">Pendidikan</a></li>
+        <li><a href="#kegiatan" className="hover:text-yellow-400">Kegiatan</a></li>
+        <li><a href="#lokasi" className="hover:text-yellow-400">Lokasi</a></li>
+      </ul>
+    </div>
+
+    {/* KONTAK */}
+    <div>
+      <h3 className="mb-5 font-bold text-white">
+        Hubungi Kami
+      </h3>
+      <p className="text-sm leading-7">
+        Sembalun, Lombok Timur,
+        Nusa Tenggara Barat.
+      </p>
+
+      <a
+        href="https://wa.me/6287701165383"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-5 inline-flex rounded-full bg-green-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-600"
+      >
+        Hubungi WhatsApp
+      </a>
+    </div>
+
+  </div>
+
+  <div className="mx-auto mt-10 max-w-7xl border-t border-green-800 pt-6 text-center text-xs text-green-300">
+    © 2026 Daarul Qurro' Sembalun. Seluruh Hak Cipta Dilindungi.
+  </div>
+</footer>
+
 
     </main>
   );
