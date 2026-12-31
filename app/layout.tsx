@@ -4,6 +4,28 @@ import "./globals.css";
 
 const siteUrl = "https://daarul-qurro-sembalun.vercel.app";
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Yayasan Pendidikan Tahfidz Al-Qur'an Daarul Qurro' Sembalun",
+  alternateName: "Daarul Qurro' Sembalun",
+  url: siteUrl,
+  logo: `${siteUrl}/logo-daarul-qurro.jpg`,
+  image: `${siteUrl}/foto-utama.jpg`,
+  description:
+    "Yayasan pendidikan Islam yang menaungi TPQ dan SMP Daarul Qurro' Sembalun.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Sembalun",
+    addressRegion: "Nusa Tenggara Barat",
+    addressCountry: "ID",
+  },
+  telephone: "+6287701165383",
+  sameAs: [
+    "https://www.instagram.com/tpq.daarulqurro/",
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
@@ -58,6 +80,12 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className="min-h-screen antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData),
+          }}
+        />
         {children}
       </body>
     </html>
