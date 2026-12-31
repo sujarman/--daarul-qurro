@@ -8,13 +8,14 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
-    { name: "Beranda", href: "#" },
-    { name: "Profil", href: "#profil" },
-    { name: "Pendidikan", href: "#program" },
-    { name: "Kegiatan", href: "#kegiatan" },
-    { name: "Kontak", href: "#kontak" },
-    { name: "Lokasi", href: "#lokasi" },
-  ];
+  { name: "Beranda", href: "#" },
+  { name: "Profil", href: "#profil" },
+  { name: "Visi & Misi", href: "#visi-misi" },
+  { name: "Pendidikan", href: "#program" },
+  { name: "Kegiatan", href: "#kegiatan" },
+  { name: "Kontak", href: "#kontak" },
+  { name: "Lokasi", href: "#lokasi" },
+];
 
   return (
     <main className="min-h-screen bg-white text-gray-800">
@@ -190,6 +191,77 @@ export default function Home() {
       </section>
 
       
+{/* VISI, MISI, DAN TUJUAN */}
+<section id="visi-misi" className="scroll-mt-24 bg-green-50 px-6 py-20">
+  <div className="mx-auto max-w-7xl">
+
+    {/* JUDUL */}
+    <div className="mb-12 text-center">
+      <p className="font-bold uppercase tracking-widest text-green-700">
+        Arah Pendidikan Yayasan
+      </p>
+      <h2 className="mt-3 text-3xl font-bold text-green-950 md:text-4xl">
+        Visi, Misi & Tujuan
+      </h2>
+      <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-yellow-500" />
+    </div>
+
+    {/* VISI */}
+    <div className="rounded-3xl bg-green-900 p-8 text-center shadow-lg md:p-12">
+      <h3 className="text-2xl font-bold text-yellow-400">
+        Visi
+      </h3>
+      <p className="mx-auto mt-5 max-w-4xl text-lg leading-9 text-white">
+        Terwujudnya generasi Qur'ani yang beriman, berilmu,
+        berakhlak mulia, cinta Al-Qur'an, serta mampu memberikan
+        manfaat bagi agama, masyarakat, dan bangsa.
+      </p>
+    </div>
+
+    {/* MISI */}
+    <div className="mt-10">
+      <h3 className="mb-7 text-center text-2xl font-bold text-green-950">
+        Misi Yayasan
+      </h3>
+
+      <div className="grid gap-5 md:grid-cols-2">
+        {[
+          "Menyelenggarakan pendidikan Al-Qur'an yang berkualitas untuk menumbuhkan kecintaan terhadap kitabullah.",
+          "Membina peserta didik agar mampu membaca, memahami, menghafal, dan mengamalkan nilai-nilai Al-Qur'an.",
+          "Menyelenggarakan pendidikan formal yang mengembangkan ilmu pengetahuan, keterampilan, dan karakter peserta didik.",
+          "Menanamkan nilai-nilai keislaman, kedisiplinan, tanggung jawab, dan akhlakul karimah.",
+          "Menciptakan lingkungan pendidikan yang Islami, nyaman, aman, dan mendukung perkembangan peserta didik.",
+          "Membangun kerja sama dengan orang tua, masyarakat, dan berbagai pihak dalam mendukung pendidikan generasi Qur'ani."
+        ].map((item, index) => (
+          <div
+            key={index}
+            className="flex gap-4 rounded-2xl border border-green-100 bg-white p-6 shadow-sm"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-800 font-bold text-white">
+              {index + 1}
+            </div>
+            <p className="leading-8 text-gray-700">{item}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* TUJUAN */}
+    <div className="mt-10 rounded-3xl border border-yellow-200 bg-white p-8 text-center shadow-sm md:p-10">
+      <h3 className="text-2xl font-bold text-green-900">
+        Tujuan
+      </h3>
+      <p className="mx-auto mt-5 max-w-4xl text-lg leading-9 text-gray-700">
+        Membentuk generasi yang dekat dengan Al-Qur'an,
+        memiliki keimanan yang kuat, berpengetahuan luas,
+        berakhlak mulia, mandiri, dan bermanfaat bagi
+        lingkungan sekitarnya.
+      </p>
+    </div>
+
+  </div>
+</section>
+
       {/* PENDIDIKAN */}
       <section id="program" className="scroll-mt-24 bg-green-50 px-6 py-20">
         <div className="mx-auto max-w-7xl">
