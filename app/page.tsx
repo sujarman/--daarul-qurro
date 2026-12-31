@@ -1,21 +1,162 @@
 
+
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
+
+
+type GalleryItem = {
+  id: string;
+  title: string;
+  description: string | null;
+  image_url: string;
+  activity_date: string | null;
+};
+type EducationItem = {
+  id: string;
+  title: string;
+  description: string;
+  image_url: string | null;
+  sort_order: number;
+};
+
+type BoardMember = {
+  id: string;
+  full_name: string;
+  position: string;
+  photo_url: string | null;
+  bio: string | null;
+  sort_order: number;
+};
+type WebsiteSettings = {
+  nama_yayasan: string;
+  deskripsi_yayasan: string;
+  alamat: string;
+  whatsapp: string;
+  instagram: string;
+  google_maps: string;
+};
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navItems = [
+const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
+const [galleryLoading, setGalleryLoading] = useState(true);
+const [educationItems, setEducationItems] = useState<EducationItem[]>([]);
+const [educationLoading, setEducationLoading] = useState(true);
+const [boardMembers, setBoardMembers] = useState<BoardMember[]>([]);
+const [boardLoading, setBoardLoading] = useState(true);
+const [websiteSettings, setWebsiteSettings] = useState<WebsiteSettings>({
+  nama_yayasan: "Yayasan Pendidikan Tahfidz Al-Qur'an Daarul Qurro' Sembalun",
+  deskripsi_yayasan: "",
+  alamat: "Sembalun, Lombok Timur, Nusa Tenggara Barat",
+  whatsapp: "6287701165383",
+  instagram: "https://www.instagram.com/tpq.daarulqurro/",
+  google_maps: "https://www.google.com/maps/place/Yayasan+Pendidikan+Tahfidz+Al-Qur'an+Daarul+Qurro'/@-8.3718528,116.5372108,15.5z/data=!4m6!3m5!1s0x2dcc2f142e374eab:0x6faed50176c5ba0!8m2!3d-8.3666094!4d116.5391567!16s%2Fg%2F11s4t66fq3",
+});
+useEffect(() => {
+  async function loadGallery() {
+    const { data, error } = await supabase
+      .from("dq_gallery")
+      .select("id, title, description, image_url, activity_date")
+      .eq("is_published", true)
+      .order("activity_date", { ascending: false });
+
+    if (error) {
+      console.error("Gagal memuat galeri:", error.message);
+    } else {
+      setGalleryItems(data || []);
+    }
+
+    setGalleryLoading(false);
+  }
+
+  loadGallery();
+}, []);
+
+useEffect(() => {
+  async function loadEducation() {
+    const { data, error } = await supabase
+      .from("dq_education")
+      .select("id, title, description, image_url, sort_order")
+      .eq("is_published", true)
+      .order("sort_order", { ascending: true });
+
+    if (error) {
+      console.error("Gagal memuat pendidikan:", error.message);
+    } else {
+      setEducationItems(data || []);
+    }
+
+    setEducationLoading(false);
+  }
+
+  loadEducation();
+}, []);
+
+useEffect(() => {
+  async function loadBoardMembers() {
+    const { data, error } = await supabase
+      .from("dq_board_members")
+      .select("id, full_name, position, photo_url, bio, sort_order")
+      .eq("is_published", true)
+      .order("sort_order", { ascending: true });
+
+    if (error) {
+      console.error("Gagal memuat pengurus:", error.message);
+    } else {
+      setBoardMembers(data || []);
+    }
+
+    setBoardLoading(false);
+  }
+
+  loadBoardMembers();
+}, []);
+useEffect(() => {
+  async function loadWebsiteSettings() {
+    const { data, error } = await supabase
+      .from("dq_settings")
+      .select("setting_key, setting_value");
+
+    if (error) {
+      console.error("Gagal memuat pengaturan website:", error.message);
+      return;
+    }
+
+    if (data) {
+      const savedSettings = Object.fromEntries(
+        data.map((item) => [item.setting_key, item.setting_value])
+      );
+
+      setWebsiteSettings((current) => ({
+        ...current,
+        ...savedSettings,
+      }));
+    }
+  }
+
+  loadWebsiteSettings();
+}, []);
+
+  
+
+const navItems = [
   { name: "Beranda", href: "#" },
   { name: "Profil", href: "#profil" },
   { name: "Visi & Misi", href: "#visi-misi" },
+  { name: "Pengurus", href: "#pengurus" },
   { name: "Pendidikan", href: "#program" },
-  { name: "Kegiatan", href: "#kegiatan" },
+  { name: "Berita & Kegiatan", href: "/berita" },
+  { name: "Pengumuman", href: "/pengumuman" },
+  { name: "Dokumentasi", href: "#kegiatan" },
   { name: "Kontak", href: "#kontak" },
   { name: "Lokasi", href: "#lokasi" },
 ];
+
+
 
   return (
     <main className="min-h-screen bg-white text-gray-800">
@@ -261,111 +402,275 @@ export default function Home() {
 
   </div>
 </section>
+{/* PENGURUS YAYASAN */}
+<section id="pengurus" className="bg-white px-6 py-20">
+  <div className="mx-auto max-w-7xl">
+    <div className="mb-12 text-center">
+      <p className="font-semibold uppercase tracking-widest text-green-700">
+        Pengelola Yayasan
+      </p>
 
-      {/* PENDIDIKAN */}
-      <section id="program" className="scroll-mt-24 bg-green-50 px-6 py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center">
-            <p className="font-bold uppercase tracking-widest text-green-700">
-              Pendidikan
-            </p>
-            <h2 className="mt-3 text-3xl font-bold text-green-950">
-              Lembaga Pendidikan
-            </h2>
-            <p className="mt-4 text-gray-600">
-              Lembaga pendidikan di bawah naungan Yayasan Daarul Qurro' Sembalun.
-            </p>
-          </div>
+      <h2 className="mt-3 text-3xl font-bold text-green-950 md:text-4xl">
+        Struktur Pengurus Yayasan
+      </h2>
 
-          <div className="mt-12 grid gap-7 md:grid-cols-3">
-            <div className="rounded-2xl border border-green-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="text-4xl">📖</div>
-              <h3 className="mt-5 text-xl font-bold text-green-900">
-                TPQ Daarul Qurro'
+      <p className="mx-auto mt-4 max-w-2xl leading-8 text-gray-600">
+        Para pengurus yang berperan dalam mengelola dan mendukung
+        kegiatan pendidikan Yayasan Daarul Qurro' Sembalun.
+      </p>
+    </div>
+
+    {boardLoading ? (
+      <p className="text-center text-gray-500">
+        Memuat data pengurus...
+      </p>
+    ) : boardMembers.length === 0 ? (
+      <p className="text-center text-gray-500">
+        Informasi pengurus yayasan akan segera ditampilkan.
+      </p>
+    ) : (
+      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {boardMembers.map((member) => (
+          <div
+            key={member.id}
+            className="overflow-hidden rounded-2xl border border-green-100 bg-white text-center shadow-sm"
+          >
+            {member.photo_url ? (
+              <div className="relative h-72 w-full bg-gray-100">
+                <Image
+                  src={member.photo_url}
+                  alt={member.full_name}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <div className="flex h-48 items-center justify-center bg-green-50">
+                <span className="text-6xl text-green-800">
+                  {member.full_name.charAt(0).toUpperCase()}
+                </span>
+              </div>
+            )}
+
+            <div className="p-6">
+              <h3 className="text-xl font-bold text-green-950">
+                {member.full_name}
               </h3>
-              <p className="mt-3 leading-7 text-gray-600">
-                Lembaga pendidikan Al-Qur'an untuk pembelajaran dan pembinaan generasi Qur'ani.
-              </p>
-            </div>
 
-            <div className="rounded-2xl border border-green-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="text-4xl">🎓</div>
-              <h3 className="mt-5 text-xl font-bold text-green-900">
-                SMP Daarul Qurro'
-              </h3>
-              <p className="mt-3 leading-7 text-gray-600">
-                Pendidikan tingkat Sekolah Menengah Pertama di lingkungan Yayasan Daarul Qurro' Sembalun.
+              <p className="mt-2 font-semibold text-yellow-700">
+                {member.position}
               </p>
-            </div>
 
-            <div className="rounded-2xl border border-green-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="text-4xl">🌿</div>
-              <h3 className="mt-5 text-xl font-bold text-green-900">
-                Pembinaan Tahfidz
-              </h3>
-              <p className="mt-3 leading-7 text-gray-600">
-                Pembinaan untuk menumbuhkan kecintaan terhadap Al-Qur'an dan semangat menghafalnya.
-              </p>
+              {member.bio && (
+                <p className="mt-4 leading-7 text-gray-600">
+                  {member.bio}
+                </p>
+              )}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* KEGIATAN */}
-      <section id="kegiatan" className="scroll-mt-24 px-6 py-20">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="font-bold uppercase tracking-widest text-green-700">
-            Dokumentasi
-          </p>
-          <h2 className="mt-3 text-3xl font-bold text-green-950">
-            Kegiatan Yayasan
-          </h2>
-          <p className="mt-5 leading-8 text-gray-600">
-            Berbagai informasi kegiatan, berita, dan dokumentasi
-            pendidikan Daarul Qurro' Sembalun akan hadir di sini.
-          </p>
-          <div className="mt-10 rounded-2xl border-2 border-dashed border-green-200 bg-green-50 px-6 py-16">
-            <div className="text-5xl">📷</div>
-            <p className="mt-4 font-semibold text-green-900">
-              Galeri kegiatan segera hadir
-            </p>
-            <p className="mt-2 text-sm text-gray-500">
-              Dokumentasi kegiatan yayasan akan ditambahkan kemudian.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* KONTAK */}
-      <section id="kontak" className="scroll-mt-24 bg-green-950 px-6 py-16 text-center text-white">
-        <p className="font-bold uppercase tracking-widest text-yellow-400">
-          Informasi
-        </p>
-        <h2 className="mt-3 text-3xl font-bold">
-          Daarul Qurro' Sembalun
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl leading-8 text-green-100">
-          Yayasan Pendidikan Tahfidz Al-Qur'an
-          <br />
-          Sembalun, Lombok Timur, Nusa Tenggara Barat.
-        </p>
-        
-<p className="mt-6 text-sm text-green-200">
-  Hubungi pengurus Yayasan Daarul Qurro' Sembalun melalui WhatsApp.
-</p>
-
-<a
-  href="https://wa.me/6287701165383"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-green-500 px-6 py-3 font-semibold text-white transition hover:bg-green-600"
->
-  Hubungi WhatsApp
-</a>
-
-      </section>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
 
       
+{/* PENDIDIKAN */}
+<section id="program" className="scroll-mt-24 bg-green-50 px-6 py-20">
+  <div className="mx-auto max-w-7xl">
+    <div className="text-center">
+      <p className="font-bold uppercase tracking-widest text-green-700">
+        Pendidikan
+      </p>
+      <h2 className="mt-3 text-3xl font-bold text-green-950">
+        Lembaga Pendidikan
+      </h2>
+      <p className="mt-4 text-gray-600">
+        Lembaga pendidikan di bawah naungan Yayasan Daarul Qurro' Sembalun.
+      </p>
+    </div>
+
+    {educationLoading ? (
+      <p className="mt-12 text-center text-gray-600">
+        Memuat informasi pendidikan...
+      </p>
+    ) : educationItems.length === 0 ? (
+      <p className="mt-12 text-center text-gray-600">
+        Informasi pendidikan segera hadir.
+      </p>
+    ) : (
+      <div className="mt-12 grid gap-7 md:grid-cols-3">
+        {educationItems.map((item) => (
+          <div
+            key={item.id}
+            className="overflow-hidden rounded-2xl border border-green-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+          >
+            {item.image_url && (
+              <div className="relative mb-5 h-44 w-full overflow-hidden rounded-xl">
+                <Image
+                  src={item.image_url}
+                  alt={item.title}
+                  fill
+                  unoptimized
+                  className="object-cover"
+                />
+              </div>
+            )}
+
+            <h3 className="text-xl font-bold text-green-900">
+              {item.title}
+            </h3>
+
+            <p className="mt-3 leading-7 text-gray-600">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+
+      
+
+{/* KEGIATAN */}
+<section id="kegiatan" className="scroll-mt-24 bg-white px-6 py-20">
+  <div className="mx-auto max-w-7xl">
+
+    <div className="text-center">
+      <p className="font-bold uppercase tracking-widest text-green-700">
+        Dokumentasi
+      </p>
+
+      <h2 className="mt-3 text-3xl font-bold text-green-950 md:text-4xl">
+        Kegiatan Yayasan
+      </h2>
+
+      <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-yellow-500" />
+
+      <p className="mx-auto mt-5 max-w-3xl leading-8 text-gray-600">
+        Berbagai kegiatan pendidikan, pembinaan santri, pembelajaran
+        Al-Qur'an, serta aktivitas Yayasan Pendidikan Tahfidz Al-Qur'an
+        Daarul Qurro' Sembalun.
+      </p>
+    </div>
+
+    {galleryLoading ? (
+      <div className="mt-12 py-12 text-center text-gray-500">
+        Memuat dokumentasi kegiatan...
+      </div>
+    ) : galleryItems.length === 0 ? (
+      <div className="mt-12 rounded-2xl border-2 border-dashed border-green-200 bg-green-50 px-6 py-16 text-center">
+        <div className="text-5xl">📷</div>
+        <p className="mt-4 text-lg font-bold text-green-900">
+          Dokumentasi Kegiatan Segera Hadir
+        </p>
+        <p className="mt-2 text-sm text-gray-500">
+          Dokumentasi kegiatan yayasan akan ditampilkan di sini.
+        </p>
+      </div>
+    ) : (
+      <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        {galleryItems.map((item) => (
+          <article
+            key={item.id}
+            className="overflow-hidden rounded-2xl border border-green-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+          >
+            <div className="relative h-64 w-full">
+              <Image
+                src={item.image_url}
+                alt={item.title}
+                fill
+                unoptimized
+                className="object-cover"
+              />
+            </div>
+
+            <div className="p-6">
+              {item.activity_date && (
+                <p className="text-sm font-medium text-green-700">
+                  {new Date(
+                    item.activity_date + "T12:00:00"
+                  ).toLocaleDateString("id-ID", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </p>
+              )}
+
+              <h3 className="mt-2 text-xl font-bold text-green-950">
+                {item.title}
+              </h3>
+
+              {item.description && (
+                <p className="mt-3 leading-7 text-gray-600">
+                  {item.description}
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+
+  </div>
+</section>
+
+
+
+      
+{/* KONTAK */}
+<section
+  id="kontak"
+  className="scroll-mt-24 bg-green-950 px-6 py-16 text-center text-white"
+>
+  <p className="font-bold uppercase tracking-widest text-yellow-400">
+    Informasi
+  </p>
+
+  <h2 className="mt-3 text-3xl font-bold">
+    {websiteSettings.nama_yayasan}
+  </h2>
+
+  <p className="mx-auto mt-5 max-w-xl leading-8 text-green-100">
+    {websiteSettings.deskripsi_yayasan ||
+      "Yayasan Pendidikan Tahfidz Al-Qur'an"}
+    <br />
+    {websiteSettings.alamat}
+  </p>
+
+  <p className="mt-6 text-sm text-green-200">
+    Hubungi pengurus yayasan melalui WhatsApp.
+  </p>
+
+  <a
+    href={`https://wa.me/${websiteSettings.whatsapp.replace(/\D/g, "")}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="mt-4 inline-flex items-center gap-2 rounded-lg bg-green-500 px-6 py-3 font-semibold text-white transition hover:bg-green-600"
+  >
+    Hubungi WhatsApp
+  </a>
+
+  {websiteSettings.instagram && (
+    <div className="mt-5">
+      <a
+        href={websiteSettings.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-green-100 underline hover:text-yellow-400"
+      >
+        Instagram Daarul Qurro'
+      </a>
+    </div>
+  )}
+</section>
+
+
+      
+
 {/* LOKASI */}
 <section id="lokasi" className="scroll-mt-24 bg-green-50 px-6 py-20">
   <div className="mx-auto max-w-7xl">
@@ -373,17 +678,21 @@ export default function Home() {
       <p className="font-bold uppercase tracking-widest text-green-700">
         Temukan Kami
       </p>
+
       <h2 className="mt-3 text-3xl font-bold text-green-950">
         Lokasi Yayasan
       </h2>
+
       <p className="mt-4 text-gray-600">
-        Yayasan Pendidikan Tahfidz Al-Qur'an Daarul Qurro' Sembalun
+        {websiteSettings.nama_yayasan}
       </p>
     </div>
 
     <div className="mt-10 overflow-hidden rounded-2xl border border-green-200 bg-white shadow-lg">
       <iframe
-        src="https://maps.google.com/maps?q=-8.3666094,116.5391567&z=18&output=embed"
+        src={`https://maps.google.com/maps?q=${encodeURIComponent(
+          websiteSettings.google_maps
+        )}&output=embed`}
         width="100%"
         height="400"
         style={{ border: 0 }}
@@ -398,13 +707,14 @@ export default function Home() {
           <h3 className="font-bold text-green-950">
             Daarul Qurro' Sembalun
           </h3>
+
           <p className="mt-1 text-sm text-gray-600">
-            Sembalun, Lombok Timur, Nusa Tenggara Barat
+            {websiteSettings.alamat}
           </p>
         </div>
 
         <a
-          href="https://www.google.com/maps/place/Yayasan+Pendidikan+Tahfidz+Al-Qur'an+Daarul+Qurro'/@-8.3718528,116.5372108,15.5z/data=!4m6!3m5!1s0x2dcc2f142e374eab:0x6faed50176c5ba0!8m2!3d-8.3666094!4d116.5391567!16s%2Fg%2F11s4t66fq3?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          href={websiteSettings.google_maps}
           target="_blank"
           rel="noopener noreferrer"
           className="rounded-full bg-green-800 px-6 py-3 text-center font-semibold text-white transition hover:bg-green-900"
@@ -415,6 +725,7 @@ export default function Home() {
     </div>
   </div>
 </section>
+
 
 
       
