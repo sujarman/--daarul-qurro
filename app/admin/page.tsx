@@ -11,6 +11,14 @@ type Admin = {
   role: string;
 };
 
+type Menu = {
+  title: string;
+  description: string;
+  icon: string;
+  href: string;
+  superAdminOnly?: boolean;
+};
+
 export default function AdminDashboard() {
   const router = useRouter();
   const [admin, setAdmin] = useState<Admin | null>(null);
@@ -18,7 +26,9 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     async function checkAdmin() {
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
 
       if (!user) {
         router.replace("/admin/login");
@@ -59,7 +69,7 @@ export default function AdminDashboard() {
     );
   }
 
-  const menus = [
+  const allMenus: Menu[] = [
     {
       title: "Berita",
       description: "Kelola berita yayasan",
@@ -73,11 +83,11 @@ export default function AdminDashboard() {
       href: "/admin/galeri",
     },
     {
-  title: "Pendidikan",
-  description: "Kelola program pendidikan",
-  icon: "📚",
-  href: "/admin/pendidikan",
-},
+      title: "Pendidikan",
+      description: "Kelola program pendidikan",
+      icon: "📚",
+      href: "/admin/pendidikan",
+    },
     {
       title: "Pengumuman",
       description: "Kelola pengumuman",
@@ -95,14 +105,21 @@ export default function AdminDashboard() {
       description: "Pengaturan website",
       icon: "⚙️",
       href: "/admin/pengaturan",
+      superAdminOnly: true,
     },
   ];
+
+  const menus = allMenus.filter(
+    (menu) => !menu.superAdminOnly || admin?.role === "super_admin"
+  );
 
   return (
     <main className="min-h-screen bg-gray-100">
       <header className="flex flex-wrap items-center justify-between gap-4 bg-green-950 px-6 py-5 text-white">
         <div>
-          <h1 className="text-xl font-bold">Dashboard Daarul Qurro'</h1>
+          <h1 className="text-xl font-bold">
+            Dashboard Daarul Qurro'
+          </h1>
           <p className="mt-1 text-sm text-green-100">
             Panel Pengelola Yayasan
           </p>
@@ -123,7 +140,8 @@ export default function AdminDashboard() {
             {admin?.full_name}
           </h2>
           <p className="mt-2 text-sm text-gray-600">
-            Peran: {admin?.role === "super_admin" ? "Super Admin" : "Editor"}
+            Peran:{" "}
+            {admin?.role === "super_admin" ? "Super Admin" : "Editor"}
           </p>
         </div>
 
@@ -132,30 +150,25 @@ export default function AdminDashboard() {
         </h2>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {menus.map((menu) => {
-            const card = (
+          {menus.map((menu) => (
+            <Link key={menu.title} href={menu.href}>
               <div className="h-full rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition hover:shadow-md">
                 <div className="text-3xl">{menu.icon}</div>
+
                 <h3 className="mt-4 font-bold text-gray-900">
                   {menu.title}
                 </h3>
+
                 <p className="mt-2 text-sm text-gray-600">
                   {menu.description}
                 </p>
+
                 <p className="mt-4 text-xs font-semibold text-green-700">
-                  {menu.href ? "Buka halaman →" : "Segera tersedia"}
+                  Buka halaman →
                 </p>
               </div>
-            );
-
-            return menu.href ? (
-              <Link key={menu.title} href={menu.href}>
-                {card}
-              </Link>
-            ) : (
-              <div key={menu.title}>{card}</div>
-            );
-          })}
+            </Link>
+          ))}
         </div>
       </section>
     </main>

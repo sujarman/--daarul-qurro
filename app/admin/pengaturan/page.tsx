@@ -54,23 +54,30 @@ export default function PengaturanPage() {
 
   useEffect(() => {
     async function loadSettings() {
-      const { data: authData } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
 
-      if (!authData.user) {
+      if (!user) {
         router.replace("/admin/login");
         return;
       }
 
       const { data: admin, error: adminError } = await supabase
         .from("dq_admins")
-        .select("id, is_active")
-        .eq("id", authData.user.id)
+        .select("id, role, is_active")
+        .eq("id", user.id)
         .eq("is_active", true)
         .maybeSingle();
 
       if (adminError || !admin) {
         await supabase.auth.signOut();
         router.replace("/admin/login");
+        return;
+      }
+
+      if (admin.role !== "super_admin") {
+        router.replace("/admin");
         return;
       }
 
@@ -133,8 +140,8 @@ export default function PengaturanPage() {
 
   if (loading) {
     return (
-      <main className="p-8 text-center text-gray-600">
-        Memuat pengaturan...
+      <main className="flex min-h-screen items-center justify-center bg-gray-50 p-8">
+        <p className="text-gray-600">Memeriksa akses pengaturan...</p>
       </main>
     );
   }
