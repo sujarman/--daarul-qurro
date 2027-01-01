@@ -94,7 +94,7 @@ export default function AdminDashboard() {
       title: "Pengaturan",
       description: "Pengaturan website",
       icon: "⚙️",
-      href: null,
+      href: "/admin/pengaturan",
     },
   ];
 
