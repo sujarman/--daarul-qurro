@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useEffect, useState } from "react";
@@ -107,6 +107,13 @@ export default function AdminDashboard() {
       href: "/admin/pengaturan",
       superAdminOnly: true,
     },
+{
+  title: "Manajemen Akun",
+  description: "Kelola akun dan hak akses admin",
+  icon: "🔐",
+  href: "/admin/akun",
+  superAdminOnly: true,
+},
   ];
 
   const menus = allMenus.filter(
