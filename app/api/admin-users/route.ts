@@ -77,6 +77,28 @@ function unauthorized() {
   );
 }
 
+async function readJsonBody(request: NextRequest) {
+  const contentLength = Number(
+    request.headers.get("content-length") || 0
+  );
+
+  if (contentLength > 10_000) {
+    throw new Error("Ukuran permintaan terlalu besar.");
+  }
+
+  const body = await request.json();
+
+  if (
+    !body ||
+    typeof body !== "object" ||
+    Array.isArray(body)
+  ) {
+    throw new Error("Format data tidak valid.");
+  }
+
+  return body;
+}
+
 // GET: Daftar akun admin
 export async function GET(request: NextRequest) {
   try {
@@ -117,7 +139,7 @@ export async function POST(request: NextRequest) {
     const admin = await authorize(request);
     if (!admin) return unauthorized();
 
-    const body = await request.json();
+    const body = await readJsonBody(request);
 
     const full_name =
       typeof body.full_name === "string" ? body.full_name.trim() : "";
@@ -191,7 +213,7 @@ export async function PATCH(request: NextRequest) {
     const currentAdmin = await authorize(request);
     if (!currentAdmin) return unauthorized();
 
-    const body = await request.json();
+    const body = await readJsonBody(request);
     const id = typeof body.id === "string" ? body.id : "";
 
     if (!id) {
